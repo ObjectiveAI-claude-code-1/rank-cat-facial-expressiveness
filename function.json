@@ -1,0 +1,93 @@
+{
+  "type": "vector.function",
+  "output_length": {
+    "$starlark": "len(input)"
+  },
+  "input_split": {
+    "$starlark": "[[item] for item in input]"
+  },
+  "input_merge": {
+    "$starlark": "[item for sublist in input for item in sublist]"
+  },
+  "input_schema": {
+    "type": "array",
+    "description": "An array of cat photographs to rank by the expressiveness visible in each cat's face.",
+    "minItems": 2,
+    "items": {
+      "type": "image",
+      "description": "A photograph of a cat whose facial expressiveness will be evaluated based on emotional legibility, facial feature articulation, and compositional clarity."
+    }
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Show me a photo of a cat whose face is expressing a clear, unmistakable emotion. I want the kind of face where anyone could look at it and immediately name what the cat is feeling — surprise, irritation, bliss, suspicion, curiosity, boredom, alarm, contentment — whatever the emotion, it should be instantly readable. The expression should be so obvious that ten different people would all describe it the same way. Show me the cat with the most emotionally legible face."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "output": {
+        "$jmespath": "output.scores"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are an expert in feline facial communication. Cats express themselves through the coordinated use of four facial instruments: the eyes (pupil dilation, lid position, gaze direction), the ears (forward-pricked, sideways-rotated, flattened back), the mouth (open mid-meow, mid-yawn, tightly closed), and the whiskers (fanned forward in engagement, pulled back flat, relaxed). The most compelling cat expressions are those where multiple features actively deviate from their neutral resting position and work together to produce a unified, coherent expression."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "I want a photo of a cat whose facial features are fully alive with expression. Show me a face where the eyes, ears, mouth, and whiskers are all doing something distinctive and specific — not sitting passively in a default neutral position. I want a face where every instrument is actively contributing to the story the expression tells."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "output": {
+        "$jmespath": "output.scores"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "I'm selecting a cat photograph for a feature on feline expressions. The photo needs to meet strict visibility requirements: the cat's face must be clearly oriented toward the camera, well-lit with no important features lost to shadow, unobscured by other objects or body parts, and large enough in the frame that fine details — pupil dilation, ear angle, whisker position, mouth shape — are all plainly visible. I need to be able to read the cat's full expression at a glance. Show me the photo where the cat's face is most clearly and completely visible."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "output": {
+        "$jmespath": "output.scores"
+      }
+    }
+  ],
+  "description": "Ranks cat photographs by facial expressiveness. Evaluates how clearly each cat's face communicates a recognizable emotion through three qualities: emotional legibility, facial feature articulation, and compositional clarity. Expressive, readable faces rank highest; neutral, blank, or obscured faces rank lowest."
+}
